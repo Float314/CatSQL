@@ -27,20 +27,25 @@ mod parser;
 mod queryfetch;
 mod errordisplay;
 
+const CATSQL_VERSION: &str = env!("CARGO_PKG_VERSION");
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // welcome messages
-    println!("{}", "CatSQL v0.3 Alpha.".blue().bold());
+    println!("{} v{}", "Welcome to CatSQL".yellow().bold(), &CATSQL_VERSION);
     println!("Licensed under {}", "the GNU LGPL v3.".green().bold());
 
     // configs and dialects
     let config = configfile::get_config_or_create()?;
     let mut dialect = config.dialect;
 
-    println!("Type .help for help related to CatSQL. Dialect");
-    println!("selected is {}", dialect.display_name().green().bold());
+    println!("Type .help for help related to CatSQL.");
 
-    println!("\n{} Location Setup in {:?} by dirs.", "debug".yellow(), create_db::get_database_dir());
+    if cfg!(debug_assertions) {
+        println!("--- Note! The program is in debug mode! ---");
+        println!("{} Dialect selected is {}", "debug".yellow(), dialect.display_name().green().bold());
+        println!("{} Location Setup in {:?} by dirs.", "debug".yellow(), create_db::get_database_dir().unwrap());
+    }
 
     // rustyline editor load
     let mut editorlin = rustyline::DefaultEditor::new()?;
@@ -50,7 +55,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // loop for terminal feeling
     loop {
-        let rl = editorlin.readline("catsql> ");
+        let rl = editorlin.readline(format!("{} ", "catsql>".blue().bold()).as_mut());
 
         match rl {
             Ok(line) => {
