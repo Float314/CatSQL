@@ -11,6 +11,7 @@ dependencies = [
  "colorize",
  "dirs",
  "libsql",
+ "polyglot-sql",
  "rustyline",
  "serde",
  "sqlparser",
@@ -1291,6 +1292,30 @@ name = "pin-project-lite"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+
+[[package]]
+name = "polyglot-sql"
+version = "0.14.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fc615049439cc774f9ba6c7139f2044b2332870fb77dca3ac76a8350dfe02f5"
+dependencies = [
+ "polyglot-sql-ast-derive",
+ "serde",
+ "serde_json",
+ "thiserror 1.0.69",
+ "unicode-segmentation",
+]
+
+[[package]]
+name = "polyglot-sql-ast-derive"
+version = "0.14.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6aca4d9913f3f43b62ff6b23484e14a3b18eaf0c989c590bf88ce8500558c332"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "ppv-lite86"

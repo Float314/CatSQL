@@ -9,6 +9,7 @@ clearscreen = "5.0.0"
 colorize = "0.1.0"
 dirs = "7.0.0"
 libsql = "0.10.0"
+polyglot-sql = { version = "0.14.4", default-features = false, features = ["transpile", "dialect-mysql", "dialect-postgresql", "dialect-sqlite"] }
 rustyline = "19.0.0"
 serde = "1.0.229"
 sqlparser = "0.63.0"

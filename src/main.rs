@@ -26,6 +26,7 @@ mod create_db;
 mod parser;
 mod queryfetch;
 mod errordisplay;
+mod dialect_conversion;
 
 const CATSQL_VERSION: &str = env!("CARGO_PKG_VERSION");
 
