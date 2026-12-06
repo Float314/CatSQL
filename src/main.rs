@@ -33,7 +33,9 @@ const CATSQL_VERSION: &str = env!("CARGO_PKG_VERSION");
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // welcome messages
     println!("{} v{}", "Welcome to CatSQL".yellow().bold(), &CATSQL_VERSION);
-    println!("Licensed under {}", "the GNU LGPL v3.".green().bold());
+    println!("Licensed under {}\n", "the GNU LGPL v3.".green().bold());
+
+    println!("Logged in as user:{}", whoami::username()?);
 
     // configs and dialects
     let config = configfile::get_config_or_create()?;
